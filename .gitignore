@@ -1,0 +1,29 @@
+# Dane pobieramy kodem; nie trzymamy ich w repozytorium
+data/raw/
+data/processed/
+*.zip
+*.tif
+*.tiff
+*.laz
+*.las
+*.parquet
+*.pb
+
+# Warstwy GeoPackage tylko małe, z folderu wyniki
+*.gpkg
+!wyniki/*.gpkg
+
+# Modele i punkty kontrolne
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Python i notatniki
+__pycache__/
+.ipynb_checkpoints/
+
+# Klucze i hasła nigdy do repozytorium
+.env
+*.key
+secrets.*
