@@ -2,7 +2,7 @@
 
 Projekt zespołowy z przedmiotu **Sztuczna inteligencja w przetwarzaniu geodanych** (geoinformatyka, I stopień).
 
-- **Zespół:** [imię i nazwisko (@login GitHub)], [imię i nazwisko (@login)], [imię i nazwisko (@login)]
+- **Zespół:** Kacper Mastalski (@peenk1), Adrian Kluska (@Adiaxi)
 - **Temat:** [numer i nazwa tematu z listy albo temat własny]
 - **Obszar:** Kraków [inny obszar uzasadnijcie w karcie projektu]
 
