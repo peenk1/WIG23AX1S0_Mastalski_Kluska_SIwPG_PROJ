@@ -21,7 +21,38 @@ Wersja: [1 po P1 / 2 po P2] · Data: [rrrr-mm-dd]
 
 Wklejcie metryczkę z notatnika `00_start.ipynb`. Mapę `00_start_mapa.png` z folderu `GeoAI_projekt` na Dysku wgrajcie do folderu `wyniki` i wstawcie tu kod `![Mapa z testu danych](../wyniki/00_start_mapa.png)`.
 
-[metryczka]
+
+Cecha
+Wartość
+
+Źródło
+/content/drive/MyDrive/GeoAI_projekt/wypadki_krakow_2018_2024_FINAL_DMS.csv
+
+Liczba rekordów
+69 567
+
+Typy geometrii
+Point: 69567
+
+Rekordy bez geometrii
+0
+
+Układ współrzędnych pliku
+EPSG:4326
+
+W obszarze projektu
+100%
+
+Liczba kolumn
+19
+
+Kolumny z brakami [%]
+liczba_pasow: 56, numer_domu: 43, droga_publiczna: 11, ulica: 4, data_zgloszenia: 2
+
+Okres
+2018-01-01 – 2024-12-12; bez daty: 61%
+
+
 
 ## Wskazówki
 
