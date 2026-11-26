@@ -4,18 +4,18 @@ Wersja: [1 po P1 / 2 po P2] · Data: [rrrr-mm-dd]
 
 | Pole | Wasza odpowiedź |
 | --- | --- |
-| Zespół (imiona, loginy GitHub) | |
-| Temat (numer z listy albo własny) | |
-| Pytanie i odbiorca | |
-| Obszar i jednostka analizy | |
-| Zmienna celu i źródło etykiet | |
-| Dane: źródła, okres, format, licencja, dostęp | |
-| Cechy (wstępna lista) | |
-| Model bazowy i model AI | |
-| Miara sukcesu | |
-| Walidacja: jak dzielicie dane i dlaczego | |
-| Produkt GIS: warstwa i mapa | |
-| Ryzyka i plan B | |
+| Zespół (imiona, loginy GitHub) |Mastalski Kacper - peenk1 / Kluska Adrian - Adiaxi |
+| Temat (numer z listy albo własny) | 1 |
+| Pytanie i odbiorca | Które odcinki i skrzyżowania Krakowa skierować najpierw do audytu bezpieczeństwa? Odbiorca: Zarząd Dróg Miasta Krakowa |
+| Obszar i jednostka analizy | Kraków, granice miasta. Jedna obserwacja to odcinek drogi między skrzyżowaniami albo skrzyżowanie (węzeł sieci OSM) |
+| Zmienna celu i źródło etykiet | Liczba wypadków (opcjonalnie z ofiarami) na jednostce w roku testowym. Etykiety to zdarzenia SEWIK przypisane do najbliższego odcinka lub węzła w buforze ok. 20–30 m |
+| Dane: źródła, okres, format, licencja, dostęp | SEWIK z mapy Obserwatorium BRD, do użytku niekomercyjnego z podpisem „ITS – Polskie Obserwatorium BRD”. Plan B: zrzut z sewik.pl za lata 2018–2024 (XML 458 MB albo SQL 182 MB), bez podanej licencji, tylko do projektu ze źródłem. Sieć drogowa z OSM (ODbL, „© autorzy OpenStreetMap”), pobrana przez OSMnx. Opcjonalnie GPR 2025 i ludność GUS |
+| Cechy (wstępna lista) | Klasa drogi, długość odcinka, liczba pasów, ograniczenie prędkości, stopień węzła (liczba wlotów), sygnalizacja, przejścia dla pieszych, tory tramwajowe, odległość do przystanku i szkoły, gęstość zabudowy lub ludności, liczba zdarzeń z lat ubiegłych |
+| Model bazowy i model AI | Bazowy: średnia liczba zdarzeń na jednostce z poprzednich lat. AI: boosting gradientowy (LightGBM z funkcją straty Poissona), dla porównania regresja ujemna dwumianowa |
+| Miara sukcesu | Precision@k (ile jednostek z rzeczywistej top 50 model stawia w swojej top 50), MAE i deviance Poissona. Porównanie z modelem bazowym, z rozrzutem między foldami |
+| Walidacja: jak dzielicie dane i dlaczego | Czasowa: uczenie na latach 2018–2022, test na 2023–2024, bo model ma przewidywać przyszłość. Dodatkowo po dzielnicach (leave-one-district-out), żeby sprawdzić przenoszenie na nowe miejsca. Cechy historyczne liczone tylko z okresu uczenia, żeby uniknąć wycieku |
+| Produkt GIS: warstwa i mapa | GeoPackage z odcinkami i skrzyżowaniami: przewidywana liczba zdarzeń, ranking, błąd. Mapa ryzyka z top 50 do audytu |
+| Ryzyka i plan B | 	1. Z mapy Obserwatorium nie da się pobrać zdarzeń ze współrzędnymi, wtedy plan B to zrzut sewik.pl. 2. Część zdarzeń bez współrzędnych albo z błędnymi, wtedy geokodowanie po ulicy i skrzyżowaniu, a resztę odrzucamy i raportujemy jako braki. 3. Mało zdarzeń na jednostkę (dużo zer), wtedy agregacja do dłuższych odcinków albo zmienna binarna „czy był wypadek” |
 
 ## Szybki test danych (P1)
 
